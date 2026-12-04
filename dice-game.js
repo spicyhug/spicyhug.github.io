@@ -1,39 +1,3 @@
-/*
- * Dice configuration — edit the faces here.
- * Each die has 6 faces, in order (side 1 to side 6). A face can be:
- *   null                   -> dots (the side's number)
- *   'Text or emoji'        -> text / emoji
- *   { image: 'path/or/url' } -> an image, e.g. { image: 'image/kiss.png' }
- */
-const DICE_MODES = {
-    single: {
-        title: 'Single Dice',
-        description: 'Roll the die to get a number from 1 to 6.',
-        buttonLabel: '🎲 Roll Dice',
-        dice: [
-            { name: 'Die', faces: [null, null, null, null, null, null] }
-        ]
-    },
-    double: {
-        title: 'Double Dice',
-        description: 'Roll both dice together and see their combined total.',
-        buttonLabel: '🎲 Roll 2 Dice',
-        dice: [
-            { name: 'Die 1', faces: [null, null, null, null, null, null] },
-            { name: 'Die 2', faces: [null, null, null, null, null, null] }
-        ]
-    },
-    custom: {
-        title: 'Action Dice',
-        description: 'One die picks the action, the other picks the place.',
-        buttonLabel: '🎲 Roll Action Dice',
-        dice: [
-            { name: 'Action die', faces: ['💋 Kiss', '🤲 Touch', '👅 Lick', '💆 Massage', '🗣️ Whisper', '🤗 Hug'] },
-            { name: 'Place die', faces: ['Neck', 'Lips', 'Hands', 'Back', 'Ear', 'Shoulder'] }
-        ]
-    }
-};
-
 (() => {
     const ageOverlay = document.getElementById('ageVerificationOverlay');
     const mainContent = document.getElementById('mainContent');
@@ -43,8 +7,8 @@ const DICE_MODES = {
     const gameTitle = document.getElementById('diceGameTitle');
     const gameDescription = document.getElementById('diceGameDescription');
 
-    const requestedMode = new URLSearchParams(window.location.search).get('mode');
-    const config = DICE_MODES[requestedMode] || DICE_MODES.single;
+    // DICE_CONFIG is defined by single-dice.js or double-dice.js
+    const config = DICE_CONFIG;
     const dice = [];
 
     const pipPositions = {
@@ -68,6 +32,34 @@ const DICE_MODES = {
         ageOverlay.style.display = 'none';
         mainContent.style.display = 'flex';
         sessionStorage.setItem('ageVerified', 'true');
+        showHowToPlay();
+    }
+
+    // Instruction card shown each time the game is entered; set config.instructions to customise
+    function showHowToPlay() {
+        if (document.getElementById('howToPlayOverlay')) return;
+        const custom = config.instructions || {};
+        const steps = custom.steps || [
+            'Tap the roll button to throw the dice.',
+            'Read the result out loud.',
+            'Do it together, only what you both feel comfortable with.',
+            'Roll again for the next turn.'
+        ];
+        const note = custom.note || 'Always play with consent. Anyone can say stop at any time.';
+
+        const overlay = document.createElement('div');
+        overlay.id = 'howToPlayOverlay';
+        overlay.className = 'howto-overlay';
+        overlay.innerHTML = `
+            <div class="howto-modal" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+                <span class="howto-icon">📖</span>
+                <h2 id="howToTitle">How to Play</h2>
+                <ol class="howto-steps">${steps.map(step => `<li>${step}</li>`).join('')}</ol>
+                <p class="howto-note">${note}</p>
+                <button class="howto-btn" id="howToStartBtn">Let's Roll</button>
+            </div>`;
+        document.body.appendChild(overlay);
+        document.getElementById('howToStartBtn').addEventListener('click', () => overlay.remove());
     }
 
     document.getElementById('ageYes').addEventListener('click', showGame);
@@ -80,12 +72,24 @@ const DICE_MODES = {
         showGame();
     }
 
+    document.title = `${config.title} - SpicyHug`;
     gameTitle.textContent = config.title;
     gameDescription.textContent = config.description;
     rollButton.textContent = config.buttonLabel;
     diceStage.classList.toggle('is-double', config.dice.length > 1);
 
+    // A face is HTML (e.g. an <i> icon) when it is a string starting with "<" or { html: '...' }
+    function faceHtml(face) {
+        if (face && typeof face.html === 'string') return face.html;
+        if (typeof face === 'string' && face.trim().startsWith('<')) return face.trim();
+        return null;
+    }
+
     function faceLabel(face, value) {
+        const html = faceHtml(face);
+        if (html !== null) {
+            return (face.label || '').trim() || `Icon ${value}`;
+        }
         if (typeof face === 'string') {
             return face.trim() || `Side ${value}`;
         }
@@ -96,11 +100,19 @@ const DICE_MODES = {
     }
 
     function fillFace(faceElement, face, value) {
-        const isText = typeof face === 'string' && face.trim() !== '';
-        const isImage = Boolean(face && face.image);
-        faceElement.classList.toggle('has-content', isText || isImage);
+        const html = faceHtml(face);
+        const isHtml = html !== null;
+        const isText = !isHtml && typeof face === 'string' && face.trim() !== '';
+        const isImage = !isHtml && Boolean(face && face.image);
+        faceElement.classList.toggle('has-content', isHtml || isText || isImage);
 
-        if (isText) {
+        if (isHtml) {
+            const icon = document.createElement('span');
+            icon.className = 'die-face-text die-face-icon';
+            icon.style.fontSize = 'calc(var(--die-size) * 0.4)';
+            icon.innerHTML = html;
+            faceElement.appendChild(icon);
+        } else if (isText) {
             const text = document.createElement('span');
             text.className = 'die-face-text';
             text.textContent = face;
@@ -184,7 +196,7 @@ const DICE_MODES = {
     function describeResult(values) {
         const faces = values.map((value, index) => config.dice[index].faces[value - 1]);
         const labels = faces.map((face, index) => faceLabel(face, values[index]));
-        const allNumbers = faces.every(face => !(typeof face === 'string' && face.trim()) && !(face && face.image));
+        const allNumbers = faces.every(face => !(typeof face === 'string' && face.trim()) && !(face && (face.image || face.html)));
 
         if (labels.length === 1) {
             return `You rolled ${labels[0]}.`;

@@ -47,3 +47,16 @@ const defaultCardMessages = [
   { header: "Pick your favorite thing your partner does in bed", message: "ask them to do it again, slowly" },
   { header: "Winner picks the finale", message: "the loser has to say yes" },
 ];
+
+
+// Shown on the "How to Play" card when the game opens
+const gameInstructions = {
+  steps: [
+    "Start at Warm-Up and slowly build up to Hot and Bold.",
+    "Flip a card and read the dare to your partner.",
+    "Whisper, tease and touch as the card asks, taking your time.",
+    "Take turns so both of you get to give and receive.",
+    "Finish every card in a group to move to the next heat level."
+  ],
+  note: "Stop or skip at any time. Nobody has to go further than they want."
+};

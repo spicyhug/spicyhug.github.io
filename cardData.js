@@ -162,3 +162,16 @@ const defaultCardMessages = [
     message: "you can't move!",
   },
 ];
+
+
+// Shown on the "How to Play" card when the game opens
+const gameInstructions = {
+  steps: [
+    "Four rounds climb from Base 1st to Base 4th, each one more intimate than the last.",
+    "Take turns tapping a card and reading it out loud.",
+    "Do what it says together, then swap roles for the next card.",
+    "Open all the cards in a round to unlock the next base.",
+    "Skip any card that doesn't feel right and draw another."
+  ],
+  note: "Go at your own pace. A yes from both of you is what counts."
+};

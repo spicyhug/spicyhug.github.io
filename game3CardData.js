@@ -165,3 +165,16 @@ const defaultCardMessages = [
   },
   { header: "Winner picks the finale", message: "the loser has to say yes" },
 ];
+
+
+// Shown on the "How to Play" card when the game opens
+const gameInstructions = {
+  steps: [
+    "These cards are slow and sensual, so don't rush any of them.",
+    "One of you draws a card and reads it to the other.",
+    "Follow the prompt for as long as you both enjoy it.",
+    "Switch roles after each card.",
+    "Complete a group to unlock the next, more daring one."
+  ],
+  note: "Check in with each other often and keep it kind and consensual."
+};

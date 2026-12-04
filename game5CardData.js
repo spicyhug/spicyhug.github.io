@@ -52,3 +52,19 @@ const defaultCardMessages = [
   { header: "Pick any card from the deck and double it", message: "no skipping" },
   { header: "Tell your partner exactly how the night ends", message: "then make it happen" }
 ];
+
+// Cards per group, in order: Slow Burn, Wet & Close, Tease & Play, Confessions, Power Play, Finale
+const groupSizes = [8, 8, 8, 8, 5, 4];
+
+
+// Shown on the "How to Play" card when the game opens
+const gameInstructions = {
+  steps: [
+    "Made for the pool or hot tub. Keep a towel close by.",
+    "Take turns drawing a card and reading it out loud.",
+    "Do the dare in the water, then let your partner respond.",
+    "Some cards are talk only, so you can play them on the pool edge too.",
+    "Finish all six groups, from Slow Burn to the Finale, to end the night."
+  ],
+  note: "Stay safe in the water: no drinking and diving, and always play with consent."
+};

@@ -50,7 +50,31 @@ let currentCardIndex = 0;
 let viewedCards = new Set(); // Track which cards have been viewed
 let currentGroup = 1;
 let totalGroups = 1;
-let cardsPerGroup = 10; // Each group should have exactly 10 cards
+let cardsPerGroup = 10; // Default group size; a page may define `groupSizes` to override per group
+
+function getGroupSizes(cardCount) {
+    if (typeof groupSizes !== 'undefined' && Array.isArray(groupSizes)) {
+        return groupSizes;
+    }
+    return Array(Math.ceil(cardCount / cardsPerGroup)).fill(cardsPerGroup);
+}
+
+function getGroupRange(group, cardCount) {
+    const sizes = getGroupSizes(cardCount);
+    let start = 1;
+    for (let i = 0; i < group - 1; i++) start += sizes[i];
+    return { start, end: Math.min(start + sizes[group - 1] - 1, cardCount) };
+}
+
+function getGroupIndexForCard(cardNumber, cardCount) {
+    const sizes = getGroupSizes(cardCount);
+    let end = 0;
+    for (let i = 0; i < sizes.length; i++) {
+        end += sizes[i];
+        if (cardNumber <= end) return i;
+    }
+    return sizes.length - 1;
+}
 // Note: groupColors is now loaded from groupColors.js
 let currentGroupOpenedCards = new Set(); // Track opened cards in current group
 
@@ -60,7 +84,7 @@ function generateCards() {
     const container = document.getElementById('cardsContainer');
     
     // Calculate groups
-    totalGroups = Math.ceil(cardCount / cardsPerGroup);
+    totalGroups = getGroupSizes(cardCount).length;
     currentGroup = 1;
     currentGroupOpenedCards.clear();
     
@@ -91,8 +115,7 @@ function generateCurrentGroupCards() {
     currentGroupOpenedCards.clear();
     
     const cardCount = defaultCardMessages.length; // Dynamic based on card data array
-    const startCard = (currentGroup - 1) * cardsPerGroup + 1;
-    const endCard = Math.min(currentGroup * cardsPerGroup, cardCount);
+    const { start: startCard, end: endCard } = getGroupRange(currentGroup, cardCount);
     
     // Generate cards for current group
     for (let i = startCard; i <= endCard; i++) {
@@ -110,7 +133,7 @@ function createCard(cardNumber, container) {
     card.setAttribute('data-card-number', cardNumber);
     
     // Get group color
-    const groupIndex = Math.floor((cardNumber - 1) / cardsPerGroup);
+    const groupIndex = getGroupIndexForCard(cardNumber, defaultCardMessages.length);
     const groupColor = groupColors[groupIndex % groupColors.length];
     
     const cardInner = document.createElement('div');
@@ -256,8 +279,7 @@ function openCard(card) {
 // Function to check if current group is completed
 function checkGroupCompletion() {
     const cardCount = defaultCardMessages.length; // Dynamic based on card data array
-    const startCard = (currentGroup - 1) * cardsPerGroup + 1;
-    const endCard = Math.min(currentGroup * cardsPerGroup, cardCount);
+    const { start: startCard, end: endCard } = getGroupRange(currentGroup, cardCount);
     const cardsInGroup = endCard - startCard + 1;
     
     if (currentGroupOpenedCards.size === cardsInGroup) {
@@ -405,7 +427,7 @@ function updateGroupDisplay() {
                 <img src="${groupColor.image}" alt="${groupColor.name}" style="width: 20px; height: 20px; border-radius: 3px; margin-right: 5px; vertical-align: middle;" onerror="this.style.display='none'">
                 ${groupColor.name} Group
             </span>
-            <span class="group-progress">${currentGroupOpenedCards.size}/${Math.min(cardsPerGroup, cardCount - (currentGroup - 1) * cardsPerGroup)} cards opened</span>
+            <span class="group-progress">${currentGroupOpenedCards.size}/${(getGroupRange(currentGroup, cardCount).end - getGroupRange(currentGroup, cardCount).start + 1)} cards opened</span>
         `;
     }
 }
@@ -552,6 +574,36 @@ function initializeGame() {
     
     console.log('Both data files loaded, generating cards...');
     generateCards();
+    showHowToPlay();
+}
+
+// Instruction card shown each time a card game is entered
+function showHowToPlay() {
+    if (document.getElementById('howToPlayOverlay')) return;
+
+    // A page can define `gameInstructions` ({ steps, note }) to customise this card
+    const custom = typeof gameInstructions !== 'undefined' ? gameInstructions : {};
+    const steps = custom.steps || [
+        'Take turns drawing the top card.',
+        'Tap the card to flip it and read it out loud.',
+        'Do it together, and only what you both feel comfortable with.',
+        'Use the arrows to move to the next card.'
+    ];
+    const note = custom.note || 'Always play with consent. Anyone can say stop at any time.';
+
+    const overlay = document.createElement('div');
+    overlay.id = 'howToPlayOverlay';
+    overlay.className = 'howto-overlay';
+    overlay.innerHTML = `
+        <div class="howto-modal" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+            <span class="howto-icon">📖</span>
+            <h2 id="howToTitle">How to Play</h2>
+            <ol class="howto-steps">${steps.map(step => `<li>${step}</li>`).join('')}</ol>
+            <p class="howto-note">${note}</p>
+            <button class="howto-btn" id="howToStartBtn">Let's Play</button>
+        </div>`;
+    document.body.appendChild(overlay);
+    document.getElementById('howToStartBtn').addEventListener('click', () => overlay.remove());
 }
 
 // Navigation functions

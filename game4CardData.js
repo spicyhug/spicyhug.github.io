@@ -48,3 +48,16 @@ const defaultCardMessages = [
   { header: "Finale: the winner decides how the night ends", message: "the loser only says \"yes, please\"" },
 ];
 
+
+
+// Shown on the "How to Play" card when the game opens
+const gameInstructions = {
+  steps: [
+    "The heat builds from Slow Burn to No Holding Back.",
+    "Draw a card, flip it and read it aloud.",
+    "Do the dare, make it count, and stay in the moment.",
+    "The partner who didn't draw picks the next card.",
+    "Open every card in a group to turn the heat up."
+  ],
+  note: "Only do what you both want. A \"no\" or \"skip\" is always respected."
+};

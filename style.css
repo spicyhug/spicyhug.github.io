@@ -780,3 +780,57 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
     .die { will-change: auto; }
 }
+
+.howto-overlay {
+    position: fixed; inset: 0;
+    background: rgba(4,2,10,0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+.howto-modal {
+    background: rgba(18,10,28,0.97);
+    border: 1px solid rgba(233,30,140,0.22);
+    border-radius: 26px;
+    padding: 38px 34px 32px;
+    max-width: 460px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    color: white;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+}
+.howto-icon { font-size: 2.6rem; display: block; margin-bottom: 10px; }
+.howto-modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    margin-bottom: 18px;
+}
+.howto-steps {
+    text-align: left;
+    padding-left: 22px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.82);
+}
+.howto-steps li { margin-bottom: 8px; }
+.howto-note {
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 22px;
+}
+.howto-btn {
+    background: linear-gradient(90deg, var(--violet), var(--pink));
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 34px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
