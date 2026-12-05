@@ -18,20 +18,21 @@
  * ]
  */
 const DICE_CONFIG = {
-    title: 'Double Dice',
-    description: 'One die picks the action, the other picks the place.',
+    title: 'Double Desire',
+    description: 'Roll two dice to discover a playful action and surprise body spot. Tease, touch, and enjoy together!',
     buttonLabel: '🎲 Roll 2 Dice',
     instructions: {
         steps: [
-            'Tap "Roll 2 Dice" to throw both dice at once.',
-            'The first die gives the action and the second gives the place.',
-            'Do the action on that place for as long as you both enjoy it.',
-            'Swap roles and roll again.'
+            'Tap "Roll Dice" to roll both dice together.',
+            'The Action Die reveals a playful action to perform.',
+            'The Place Die selects the body spot for that action.',
+            'Take turns rolling the dice and performing the selected action on your partner.',
+            'Switch roles after each turn and enjoy the surprises together!'
         ],
-        note: 'Skip any roll that doesn\'t feel right and roll again.'
+        note: 'Remember: Agree on boundaries beforehand, respect each other\'s comfort, and keep the fun mutual!'
     },
     dice: [
-        { name: 'Action die', faces: ['💋 Kiss', '🤲 Touch', '👅 Lick', '💆 Massage', '🗣️ Whisper', '🤗 Hug'] },
-        { name: 'Place die', faces: ['Neck', 'Lips', 'Hands', 'Back', 'Ear', 'Shoulder'] }
+        { name: 'Action die', faces: ['💋 Kiss slowly', '🔥 Tease with warm breath on', '🤫 Whisper something naughty against', '💧 Kiss the water droplets on', '😈 Nibble gently on', '🎲 Wild Card (any touch you like)'] },
+        { name: 'Place die', faces: ['Lips', 'Neck', 'Collarbone', 'Lower back', 'Inner thigh', 'Partner\'s choice'] }
     ]
 };
