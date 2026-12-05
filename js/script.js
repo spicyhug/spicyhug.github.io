@@ -6,44 +6,6 @@ const availableEmojis = ['🎉', '🌟', '🎯', '🏆', '🎊', '⭐', '🎁', 
 
 // Note: defaultCardMessages and groupColors are now loaded from separate JS files
 
-// Age verification function
-function confirmAge(isOfAge) {
-    const overlay = document.getElementById('ageVerificationOverlay');
-    const mainContent = document.getElementById('mainContent');
-    
-    if (isOfAge) {
-        // User confirmed they are 21+, show the game
-        overlay.style.display = 'none';
-        mainContent.style.display = 'block';
-        
-        // Store age verification in sessionStorage for this browser session only
-        sessionStorage.setItem('ageVerified', 'true');
-        
-        // Initialize the game
-        initializeGame();
-    } else {
-        // User is under 21, redirect them away or show a message
-        alert('Sorry, you must be 21 years or older to access this content.');
-        window.location.href = 'https://www.google.com'; // Redirect to a safe page
-    }
-}
-
-// Check if user has already verified their age today
-function checkAgeVerification() {
-    const ageVerified = sessionStorage.getItem('ageVerified');
-    
-    if (ageVerified === 'true') {
-        // Already verified this session, skip the modal
-        document.getElementById('ageVerificationOverlay').style.display = 'none';
-        document.getElementById('mainContent').style.display = 'block';
-        return true;
-    }
-    
-    // Show age verification modal
-    document.getElementById('ageVerificationOverlay').style.display = 'flex';
-    return false;
-}
-
 let cardMessages = [];
 let cardEmojis = [];
 let currentCardIndex = 0;
@@ -536,17 +498,19 @@ document.addEventListener('keydown', function(event) {
 
 // Initialize the game with default cards when page loads
 document.addEventListener('DOMContentLoaded', function() {
-    // First check age verification
-    const ageVerified = checkAgeVerification();
-    
-    // Only initialize game if age is already verified
-    if (ageVerified) {
-        initializeGame();
-    }
-    
-    // Set up a listener for when age verification is completed
-    window.addEventListener('ageVerified', function() {
-        initializeGame();
+    // A page can define gameInstructions ({ steps, note }) to customize its popup.
+    const custom = typeof gameInstructions !== 'undefined' ? gameInstructions : {};
+    setupGameEntry({
+        instructions: {
+            steps: custom.steps || [
+                'Take turns drawing the top card.',
+                'Tap the card to flip it and read it out loud.',
+                'Do it together, and only what you both feel comfortable with.',
+                'Use the arrows to move to the next card.'
+            ],
+            note: custom.note || 'Always play with consent. Anyone can say stop at any time.',
+        },
+        onEnter: initializeGame,
     });
 });
 
@@ -574,36 +538,6 @@ function initializeGame() {
     
     console.log('Both data files loaded, generating cards...');
     generateCards();
-    showHowToPlay();
-}
-
-// Instruction card shown each time a card game is entered
-function showHowToPlay() {
-    if (document.getElementById('howToPlayOverlay')) return;
-
-    // A page can define `gameInstructions` ({ steps, note }) to customise this card
-    const custom = typeof gameInstructions !== 'undefined' ? gameInstructions : {};
-    const steps = custom.steps || [
-        'Take turns drawing the top card.',
-        'Tap the card to flip it and read it out loud.',
-        'Do it together, and only what you both feel comfortable with.',
-        'Use the arrows to move to the next card.'
-    ];
-    const note = custom.note || 'Always play with consent. Anyone can say stop at any time.';
-
-    const overlay = document.createElement('div');
-    overlay.id = 'howToPlayOverlay';
-    overlay.className = 'howto-overlay';
-    overlay.innerHTML = `
-        <div class="howto-modal" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
-            <span class="howto-icon">📖</span>
-            <h2 id="howToTitle">How to Play</h2>
-            <ol class="howto-steps">${steps.map(step => `<li>${step}</li>`).join('')}</ol>
-            <p class="howto-note">${note}</p>
-            <button class="howto-btn" id="howToStartBtn">Let's Play</button>
-        </div>`;
-    document.body.appendChild(overlay);
-    document.getElementById('howToStartBtn').addEventListener('click', () => overlay.remove());
 }
 
 // Navigation functions

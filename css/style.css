@@ -361,10 +361,6 @@ h1 {
     flex-direction: column;
     padding: 24px;
 }
-.dice-back {
-    position: static;
-    align-self: flex-start;
-}
 .dice-game-panel {
     width: min(100%, 720px);
     margin: auto;
@@ -498,121 +494,6 @@ h1 {
 .dice-roll-btn:disabled {
     opacity: 0.7;
     cursor: wait;
-}
-
-/* ── Back button ────────────────────────────────────────────── */
-.back-to-home {
-    position: absolute;
-    top: 5px; left: 5px;
-    z-index: 100;
-}
-.back-btn {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: rgba(255,255,255,0.8);
-    padding: 9px 18px;
-    border-radius: 50px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-    backdrop-filter: blur(12px);
-}
-.back-btn:hover {
-    background: rgba(233,30,140,0.18);
-    border-color: rgba(233,30,140,0.35);
-    color: white;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(233,30,140,0.2);
-}
-
-/* ── Age verification modal ─────────────────────────────────── */
-.age-verification-overlay {
-    position: fixed; inset: 0;
-    background: rgba(4,2,10,0.95);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10000;
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-}
-.age-verification-modal {
-    background: rgba(18,10,28,0.97);
-    border: 1px solid rgba(233,30,140,0.22);
-    padding: 50px 44px 42px;
-    border-radius: 26px;
-    text-align: center;
-    color: white;
-    max-width: 480px;
-    width: 90%;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 50px rgba(233,30,140,0.07);
-    animation: modalIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
-    position: relative;
-    overflow: hidden;
-}
-.age-verification-modal::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--violet), var(--pink), var(--coral));
-}
-.age-verification-modal h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.85rem;
-    font-weight: 700;
-    margin-bottom: 18px;
-    color: white;
-}
-.age-verification-modal p {
-    font-size: 0.97rem;
-    margin-bottom: 14px;
-    line-height: 1.72;
-    color: rgba(255,255,255,0.55);
-    font-weight: 300;
-}
-.age-verification-modal p:last-of-type {
-    color: rgba(255,255,255,0.88);
-    font-weight: 400;
-    margin-bottom: 32px;
-}
-.age-verification-buttons {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-}
-.age-btn {
-    padding: 13px 32px;
-    border: none;
-    border-radius: 50px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    min-width: 126px;
-    font-family: 'Inter', sans-serif;
-    letter-spacing: 0.3px;
-}
-.age-btn.yes {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: white;
-    box-shadow: 0 4px 20px rgba(16,185,129,0.32);
-}
-.age-btn.yes:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 26px rgba(16,185,129,0.48);
-}
-.age-btn.no {
-    background: rgba(255,255,255,0.07);
-    color: rgba(255,255,255,0.65);
-    border: 1px solid rgba(255,255,255,0.14);
-}
-.age-btn.no:hover {
-    background: rgba(239,68,68,0.18);
-    border-color: rgba(239,68,68,0.36);
-    color: #fca5a5;
-    transform: translateY(-2px);
 }
 
 /* ── Settings panel ─────────────────────────────────────────── */
@@ -751,10 +632,6 @@ h1 {
     0%,100% { transform: scale(1); }
     50%      { transform: scale(1.05); }
 }
-@keyframes modalIn {
-    from { opacity: 0; transform: scale(0.88) translateY(-28px); }
-    to   { opacity: 1; transform: scale(1) translateY(0); }
-}
 
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
@@ -766,8 +643,6 @@ h1 {
 }
 @media (max-width: 450px) {
     .card.opened { transform: translate(0px, 60px) scale(1.5); }
-    .age-verification-buttons { flex-direction: column; gap: 10px; }
-    .age-btn { width: 100%; }
 }
 @media (max-width: 480px) {
     .dice-game-container { padding: 16px; }
@@ -779,58 +654,4 @@ h1 {
 }
 @media (prefers-reduced-motion: reduce) {
     .die { will-change: auto; }
-}
-
-.howto-overlay {
-    position: fixed; inset: 0;
-    background: rgba(4,2,10,0.92);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-}
-.howto-modal {
-    background: rgba(18,10,28,0.97);
-    border: 1px solid rgba(233,30,140,0.22);
-    border-radius: 26px;
-    padding: 38px 34px 32px;
-    max-width: 460px;
-    width: 90%;
-    max-height: 90vh;
-    overflow-y: auto;
-    color: white;
-    text-align: center;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.65);
-}
-.howto-icon { font-size: 2.6rem; display: block; margin-bottom: 10px; }
-.howto-modal h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.7rem;
-    margin-bottom: 18px;
-}
-.howto-steps {
-    text-align: left;
-    padding-left: 22px;
-    margin-bottom: 16px;
-    line-height: 1.6;
-    font-size: 0.95rem;
-    color: rgba(255,255,255,0.82);
-}
-.howto-steps li { margin-bottom: 8px; }
-.howto-note {
-    font-size: 0.85rem;
-    color: var(--gold);
-    margin-bottom: 22px;
-}
-.howto-btn {
-    background: linear-gradient(90deg, var(--violet), var(--pink));
-    color: white;
-    border: none;
-    border-radius: 999px;
-    padding: 12px 34px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
 }

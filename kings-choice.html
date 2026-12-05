@@ -14,37 +14,31 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/common-style.css" />
+    <link href="image/favi.png" rel="shortcut icon" type="image/png" />
   </head>
   <body>
-    <div class="age-verification-overlay" id="ageVerificationOverlay">
-      <div class="age-verification-modal">
-        <h2>🔞 Age Verification Required</h2>
-        <p>
-          This content is intended for adults only. You must be 21 years or
-          older to access this game.
-        </p>
-        <p><strong>Are you 21 years of age or older?</strong></p>
-        <div class="age-verification-buttons">
-          <button class="age-btn yes" id="ageYes">Yes, I'm 21+</button>
-          <button class="age-btn no" id="ageNo">No, I'm under 21</button>
-        </div>
+    <dialog id="ageDialog" aria-labelledby="ageTitle">
+      <h2 id="ageTitle">Age Verification</h2>
+      <p>You must be 21 years or older to access this game.</p>
+      <p>Are you 21 years of age or older?</p>
+      <div class="button-row">
+        <button id="approveAge" class="primary">Yes, I'm 21+</button>
+        <button id="declineAge">No, I'm under 21</button>
       </div>
-    </div>
+      <p id="ageMessage" role="alert"></p>
+      <a href="index.html">Back to home</a>
+    </dialog>
 
     <main
       class="container dice-game-container"
       id="mainContent"
-      style="display: none"
+      hidden
     >
-      <div class="back-to-home dice-back">
-        <button
-          class="back-btn"
-          onclick="window.location.href = 'index.html'"
-          title="Back to SpicyHug"
-        >
-          ← Back to home
-        </button>
-      </div>
+      <header class="game-header">
+        <a href="index.html">Back to home</a>
+        <button id="showInstructions" class="game-button">How to play</button>
+      </header>
       <section class="dice-game-panel" aria-labelledby="diceGameTitle">
         <h1 id="diceGameTitle">King's Choice</h1>
         <p class="dice-game-description" id="diceGameDescription">
@@ -61,6 +55,7 @@
       </section>
     </main>
 
+    <script src="js/game-entry.js"></script>
     <script src="js/kings-choice.js"></script>
     <script src="js/dice-game.js"></script>
   </body>

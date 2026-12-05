@@ -10,6 +10,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/index-style.css" />
+    <link rel="stylesheet" href="css/common-style.css" />
+    <link href="image/favi.png" rel="shortcut icon" type="image/png" />
   </head>
   <body>
     <div class="particles" aria-hidden="true">
@@ -23,31 +25,21 @@
       <span class="particle p8">✨</span>
     </div>
 
-    <!-- Age Verification Modal -->
-    <div class="age-verification-overlay" id="ageVerificationOverlay">
-      <div class="age-verification-modal">
-        <div class="modal-icon-wrapper">🔞</div>
-        <h2>Age Verification</h2>
-        <p>
-          This content is intended for adults only. You must be 21 years or
-          older to access these games.
-        </p>
-        <p><strong>Are you 21 years of age or older?</strong></p>
-        <div class="age-verification-buttons">
-          <button class="age-btn yes" onclick="confirmAge(true)">
-            Yes, I'm 21+
-          </button>
-          <button class="age-btn no" onclick="confirmAge(false)">
-            No, I'm under 21
-          </button>
-        </div>
+    <dialog id="ageDialog" aria-labelledby="ageTitle">
+      <h2 id="ageTitle">Age Verification</h2>
+      <p>You must be 21 years or older to access these games.</p>
+      <p>Are you 21 years of age or older?</p>
+      <div class="button-row">
+        <button id="approveAge" class="primary">Yes, I'm 21+</button>
+        <button id="declineAge">No, I'm under 21</button>
       </div>
-    </div>
+      <p id="ageMessage" role="alert"></p>
+    </dialog>
 
     <div
       class="home-container"
       id="mainContent"
-      style="display: none; flex-direction: column"
+      hidden
     >
       <header class="hero-section">
         <div class="hero-content">
@@ -158,6 +150,22 @@
 
             <div
               class="game-card"
+              onclick="navigateToGame('queens-choice.html')"
+            >
+              <span class="game-icon">🎲</span>
+              <h3 class="game-title">Queen's Choice</h3>
+              <p class="game-description">
+                Roll the dice, let the Queen lead, and explore exciting positions together!
+              </p>
+              <div class="game-stats">
+                <span class="stat">1 Die</span>
+                <span class="stat">1–6</span>
+              </div>
+              <button class="play-btn">Play Now</button>
+            </div>
+
+            <div
+              class="game-card"
               onclick="navigateToGame('double-desire.html')"
             >
               <span class="game-icon">🎲🎲</span>
@@ -172,13 +180,20 @@
               <button class="play-btn">Play Now</button>
             </div>
 
-            <div class="game-card coming-soon">
+            <div
+              class="game-card"
+              onclick="navigateToGame('truth-or-dare.html')"
+            >
               <span class="game-icon">🎯</span>
               <h3 class="game-title">Truth or Dare</h3>
               <p class="game-description">
-                Classic game with a romantic twist for couples.
+                Add your players, take turns, and choose a truth or a dare.
               </p>
-              <div class="coming-soon-badge">Coming Soon</div>
+              <div class="game-stats">
+                <span class="stat">2+ Players</span>
+                <span class="stat">Take Turns</span>
+              </div>
+              <button class="play-btn">Play Now</button>
             </div>
 
             <div class="game-card coming-soon">
@@ -199,13 +214,20 @@
               <div class="coming-soon-badge">Coming Soon</div>
             </div>
 
-            <div class="game-card coming-soon">
+            <div
+              class="game-card"
+              onclick="navigateToGame('spinning-wheel.html')"
+            >
               <span class="game-icon">🎪</span>
-              <h3 class="game-title">Fantasy Wheel</h3>
+              <h3 class="game-title">Spinning Wheel</h3>
               <p class="game-description">
-                Spin the wheel of intimate adventures and fantasies.
+                Spin a wheel of text and image choices and discover your result.
               </p>
-              <div class="coming-soon-badge">Coming Soon</div>
+              <div class="game-stats">
+                <span class="stat">2–24 Sections</span>
+                <span class="stat">Text &amp; Images</span>
+              </div>
+              <button class="play-btn">Play Now</button>
             </div>
           </div>
         </div>
@@ -221,6 +243,7 @@
       </footer>
     </div>
 
+    <script src="js/game-entry.js"></script>
     <script src="js/index-script.js"></script>
   </body>
 </html>

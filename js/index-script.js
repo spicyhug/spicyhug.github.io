@@ -1,38 +1,3 @@
-// Age verification function
-function confirmAge(isOfAge) {
-    const overlay = document.getElementById('ageVerificationOverlay');
-    const mainContent = document.getElementById('mainContent');
-    
-    if (isOfAge) {
-        // User confirmed they are 21+, show the home page
-        overlay.style.display = 'none';
-        mainContent.style.display = 'flex';
-        
-        // Store age verification in sessionStorage for this browser session only
-        sessionStorage.setItem('ageVerified', 'true');
-    } else {
-        // User is under 21, redirect them away or show a message
-        alert('Sorry, you must be 21 years or older to access this content.');
-        window.location.href = 'https://www.google.com'; // Redirect to a safe page
-    }
-}
-
-// Check if user has already verified their age today
-function checkAgeVerification() {
-    const ageVerified = sessionStorage.getItem('ageVerified');
-    
-    if (ageVerified === 'true') {
-        // Already verified this session, skip the modal
-        document.getElementById('ageVerificationOverlay').style.display = 'none';
-        document.getElementById('mainContent').style.display = 'flex';
-        return true;
-    }
-    
-    // Show age verification modal
-    document.getElementById('ageVerificationOverlay').style.display = 'flex';
-    return false;
-}
-
 // Navigate to game function
 function navigateToGame(gameUrl) {
     // Add a smooth transition effect
@@ -47,8 +12,7 @@ function navigateToGame(gameUrl) {
 
 // Initialize the home page
 document.addEventListener('DOMContentLoaded', function() {
-    // Check age verification
-    checkAgeVerification();
+    setupGameEntry({ requireFreshApproval: false });
     
     // Add hover effects to game cards
     const gameCards = document.querySelectorAll('.game-card:not(.coming-soon)');

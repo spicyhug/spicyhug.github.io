@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spinning Wheel - SpicyHug</title>
+    <link rel="stylesheet" href="css/index-style.css" />
+    <link rel="stylesheet" href="css/common-style.css" />
+    <link href="image/favi.png" rel="shortcut icon" type="image/png" />
+  </head>
+  <body class="standalone-game">
+    <dialog id="ageDialog" aria-labelledby="ageTitle">
+      <h2 id="ageTitle">Age Verification</h2>
+      <p>You must be 21 years or older to access this game.</p>
+      <p>Are you 21 years of age or older?</p>
+      <div class="button-row">
+        <button id="approveAge" class="primary">Yes, I'm 21+</button>
+        <button id="declineAge">No, I'm under 21</button>
+      </div>
+      <p id="ageMessage" role="alert"></p>
+      <a href="index.html">Back to home</a>
+    </dialog>
+
+    <dialog id="instructionsDialog" aria-labelledby="instructionsTitle">
+      <h2 id="instructionsTitle">How to play</h2>
+      <ol>
+        <li>Each equal-sized section contains a possible choice.</li>
+        <li>Press Spin the wheel. The pointer selects your result.</li>
+        <li>Close the result popup to spin again whenever you like.</li>
+      </ol>
+      <p>Play responsibly and with mutual consent. Anyone can skip a result.</p>
+      <button id="startGame" class="primary">Let's play</button>
+    </dialog>
+
+    <main id="wheelGame" class="wheel-game" hidden>
+      <header class="game-header">
+        <a href="index.html">Back to home</a>
+        <button id="showInstructions" class="game-button">How to play</button>
+      </header>
+      <div class="wheel-heading">
+        <span class="hero-badge">Let chance choose</span>
+        <h1>Spinning Wheel</h1>
+        <p>Your choices. One spin. A little surprise.</p>
+      </div>
+        <section class="wheel-panel" aria-label="Spin your wheel">
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheelCanvas" width="720" height="720" role="img" aria-label="Spinning wheel"></canvas>
+            <span class="wheel-hub" aria-hidden="true">SPIN</span>
+          </div>
+          <button id="spinButton" class="primary spin-button">Spin the wheel</button>
+          <p id="spinStatus" role="status" aria-live="polite">Loading the wheel...</p>
+          <p id="wheelError" role="alert"></p>
+        </section>
+    </main>
+
+    <dialog id="resultDialog" aria-labelledby="resultTitle">
+      <p class="result-eyebrow">The wheel chose</p>
+      <h2 id="resultTitle"></h2>
+      <img id="resultImage" alt="" hidden />
+      <button id="closeResult" class="primary">Spin again</button>
+    </dialog>
+    <script src="js/game-entry.js"></script>
+    <script src="js/wheelData.js"></script>
+    <script src="js/spinning-wheel.js"></script>
+  </body>
+</html>

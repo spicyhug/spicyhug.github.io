@@ -1,6 +1,4 @@
 (() => {
-    const ageOverlay = document.getElementById('ageVerificationOverlay');
-    const mainContent = document.getElementById('mainContent');
     const rollButton = document.getElementById('rollDiceButton');
     const diceStage = document.getElementById('diceStage');
     const result = document.getElementById('diceResult');
@@ -28,49 +26,20 @@
         6: { x: 0, y: 180 }
     };
 
-    function showGame() {
-        ageOverlay.style.display = 'none';
-        mainContent.style.display = 'flex';
-        sessionStorage.setItem('ageVerified', 'true');
-        showHowToPlay();
-    }
-
-    // Instruction card shown each time the game is entered; set config.instructions to customise
-    function showHowToPlay() {
-        if (document.getElementById('howToPlayOverlay')) return;
-        const custom = config.instructions || {};
-        const steps = custom.steps || [
-            'Tap the roll button to throw the dice.',
-            'Read the result out loud.',
-            'Do it together, only what you both feel comfortable with.',
-            'Roll again for the next turn.'
-        ];
-        const note = custom.note || 'Always play with consent. Anyone can say stop at any time.';
-
-        const overlay = document.createElement('div');
-        overlay.id = 'howToPlayOverlay';
-        overlay.className = 'howto-overlay';
-        overlay.innerHTML = `
-            <div class="howto-modal" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
-                <span class="howto-icon">📖</span>
-                <h2 id="howToTitle">How to Play</h2>
-                <ol class="howto-steps">${steps.map(step => `<li>${step}</li>`).join('')}</ol>
-                <p class="howto-note">${note}</p>
-                <button class="howto-btn" id="howToStartBtn">Let's Roll</button>
-            </div>`;
-        document.body.appendChild(overlay);
-        document.getElementById('howToStartBtn').addEventListener('click', () => overlay.remove());
-    }
-
-    document.getElementById('ageYes').addEventListener('click', showGame);
-    document.getElementById('ageNo').addEventListener('click', () => {
-        alert('Sorry, you must be 21 years or older to access this content.');
-        window.location.replace('index.html');
+    const custom = config.instructions || {};
+    setupGameEntry({
+        instructions: {
+            steps: custom.steps || [
+                'Tap the roll button to throw the dice.',
+                'Read the result out loud.',
+                'Do it together, only what you both feel comfortable with.',
+                'Roll again for the next turn.'
+            ],
+            note: custom.note || 'Always play with consent. Anyone can say stop at any time.',
+            buttonLabel: "Let's roll",
+        },
+        onEnter: () => rollButton.focus(),
     });
-
-    if (sessionStorage.getItem('ageVerified') === 'true') {
-        showGame();
-    }
 
     document.title = `${config.title} - SpicyHug`;
     gameTitle.textContent = config.title;

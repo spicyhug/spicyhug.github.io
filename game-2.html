@@ -7,26 +7,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/common-style.css">
 </head>
 <body>
-    <div class="age-verification-overlay" id="ageVerificationOverlay">
-        <div class="age-verification-modal">
-            <h2>🔞 Age Verification Required</h2>
-            <p>This content is intended for adults only. You must be 21 years or older to access this game.</p>
-            <p><strong>Are you 21 years of age or older?</strong></p>
-            <div class="age-verification-buttons">
-                <button class="age-btn yes" onclick="confirmAge(true)">Yes, I'm 21+</button>
-                <button class="age-btn no" onclick="confirmAge(false)">No, I'm under 21</button>
-            </div>
+    <dialog id="ageDialog" aria-labelledby="ageTitle">
+        <h2 id="ageTitle">Age Verification</h2>
+        <p>You must be 21 years or older to access this game.</p>
+        <p>Are you 21 years of age or older?</p>
+        <div class="button-row">
+            <button id="approveAge" class="primary">Yes, I'm 21+</button>
+            <button id="declineAge">No, I'm under 21</button>
         </div>
-    </div>
+        <p id="ageMessage" role="alert"></p>
+        <a href="index.html">Back to home</a>
+    </dialog>
 
-    <div class="container" id="mainContent" style="display: none;">
-        <div class="back-to-home">
-            <button class="back-btn" onclick="window.location.href='index.html'" title="Back to SpicyHug">
-                ← Back to home
-            </button>
-        </div>
+    <div class="container" id="mainContent" hidden>
+        <header class="game-header">
+            <a href="index.html">Back to home</a>
+            <button id="showInstructions" class="game-button">How to play</button>
+        </header>
         <div class="cardContent">
             <h1>Foreplay Fever</h1>
             <div class="group-info" id="groupInfo">
@@ -46,6 +46,7 @@
         </div>
     </div>
 
+    <script src="js/game-entry.js"></script>
     <script src="js/game2CardData.js"></script>
     <script src="js/game2Color.js"></script>
     <script src="js/script.js"></script>

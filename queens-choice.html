@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queen's Choice - SpicyHug</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/common-style.css" />
+    <link href="image/favi.png" rel="shortcut icon" type="image/png" />
+  </head>
+  <body>
+    <dialog id="ageDialog" aria-labelledby="ageTitle">
+      <h2 id="ageTitle">Age Verification</h2>
+      <p>You must be 21 years or older to access this game.</p>
+      <p>Are you 21 years of age or older?</p>
+      <div class="button-row">
+        <button id="approveAge" class="primary">Yes, I'm 21+</button>
+        <button id="declineAge">No, I'm under 21</button>
+      </div>
+      <p id="ageMessage" role="alert"></p>
+      <a href="index.html">Back to home</a>
+    </dialog>
+
+    <main
+      class="container dice-game-container"
+      id="mainContent"
+      hidden
+    >
+      <header class="game-header">
+        <a href="index.html">Back to home</a>
+        <button id="showInstructions" class="game-button">How to play</button>
+      </header>
+      <section class="dice-game-panel" aria-labelledby="diceGameTitle">
+        <h1 id="diceGameTitle">Queen's Choice</h1>
+        <p class="dice-game-description" id="diceGameDescription">
+          Let the Queen take the lead! Roll the dice, discover a random position,
+          and enjoy taking turns exploring new experiences together.
+        </p>
+        <div class="dice-stage" id="diceStage" aria-label="Dice"></div>
+        <p class="dice-result" id="diceResult" role="status" aria-live="polite">
+          Ready to roll!
+        </p>
+        <button class="dice-roll-btn" id="rollDiceButton" type="button">
+          🎲 Roll Dice
+        </button>
+      </section>
+    </main>
+
+    <script src="js/game-entry.js"></script>
+    <script src="js/queens-choice.js"></script>
+    <script src="js/dice-game.js"></script>
+  </body>
+</html>
