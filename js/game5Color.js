@@ -1,39 +1,39 @@
 // Group colors configuration - can be customized for different pages
 const groupColors = [
     { 
-        primary: '#392e47', 
-        secondary: '#392e47', 
+        primary: '#e3530f', 
+        secondary: '#610406', 
         name: 'Slow Burn', 
-        image: 'image/b1.webp' 
+        image: 'image/g5-1.webp' 
     },
     { 
-        primary: '#490d0f', 
-        secondary: '#490d0f', 
+        primary: '#082140', 
+        secondary: '#20355d', 
         name: 'Wet & Close', 
-        image: 'image/b2.webp' 
+        image: 'image/g5-2.webp' 
     },
     { 
-        primary: '#512e5a', 
-        secondary: '#512e5a', 
+        primary: '#ba1701', 
+        secondary: '#4e0303', 
         name: 'Tease & Play', 
-        image: 'image/b3.webp' 
+        image: 'image/g5-3.webp' 
     },
     { 
-        primary: '#48365c', 
-        secondary: '#48365c', 
+        primary: '#fdb22c', 
+        secondary: '#d23105', 
         name: 'Confessions', 
-        image: 'image/b4.webp' 
+        image: 'image/g5-4.webp' 
     },
     {
-        primary: '#2f3a52',
+        primary: '#b20601',
         secondary: '#2f3a52',
         name: 'Power Play',
-        image: 'image/b1.webp'
+        image: 'image/g5-5.webp'
     },
     {
         primary: '#5a2e3f',
-        secondary: '#5a2e3f',
+        secondary: '#c82832',
         name: 'Finale',
-        image: 'image/b2.webp'
+        image: 'image/g5-6.webp'
     },
 ];
