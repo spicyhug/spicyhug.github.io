@@ -17,7 +17,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     background: var(--bg);
     min-height: 100vh;
     overflow-x: hidden;
@@ -297,7 +297,7 @@ body::after {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     box-shadow: 0 4px 22px rgba(233,30,140,0.38);
     letter-spacing: 0.4px;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 .play-btn:hover {
     transform: translateY(-2px);

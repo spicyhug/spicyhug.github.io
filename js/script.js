@@ -234,8 +234,6 @@ function openCard(card) {
         card.classList.add('flipped');
     }, 300);
     
-    // Check if all cards in current group are opened
-    checkGroupCompletion();
 }
 
 // Function to check if current group is completed
@@ -406,6 +404,11 @@ function closeCard(card) {
         
         // Update navigation after moving the card
         updateNavigation();
+        
+        // Show completion only after the last card is closed
+        if (!document.querySelector('.card.opened') && !document.querySelector('.success-overlay')) {
+            checkGroupCompletion();
+        }
     }, 300);
 }
 

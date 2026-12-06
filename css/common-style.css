@@ -38,10 +38,10 @@ dialog {
     box-shadow: 0 24px 100px #0008;
 }
 dialog::backdrop { background: #080511dc; backdrop-filter: blur(8px); }
-dialog h2 { color: white; margin-bottom: 18px; overflow-wrap: anywhere; font: bold 1.5rem 'Inter', sans-serif; }
+dialog h2 { color: white; margin-bottom: 18px; overflow-wrap: anywhere; font: bold 1.5rem 'Poppins', sans-serif; }
 dialog p, dialog li { line-height: 1.6; margin-bottom: 14px; }
 dialog ol { padding-left: 20px; }
-dialog a { color: #e5b6f2; }
+dialog a { color: #e5b6f2;text-decoration: none }
 #ageMessage, #entryError { color: #ffb2b2; line-height: 1.6; margin-top: 16px; }
 
 .game-shell, .wheel-game { position: relative; z-index: 1; margin: auto; padding: 28px; }

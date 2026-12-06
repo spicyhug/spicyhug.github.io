@@ -81,7 +81,7 @@
             }
             if (section.text) {
                 context.fillStyle = 'white';
-                context.font = '600 19px Inter, sans-serif';
+                context.font = '600 19px Poppins, sans-serif';
                 context.textAlign = 'center';
                 context.textBaseline = 'middle';
                 const label = section.text.length > 18 ? `${section.text.slice(0, 16)}...` : section.text;

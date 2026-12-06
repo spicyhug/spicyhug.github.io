@@ -1,28 +1,28 @@
 // Group colors configuration - can be customized for different pages
 const groupColors = [
     { 
-        primary: '#392e47', 
-        secondary: '#392e47', 
+        primary: '#802205', 
+        secondary: 'rgb(169, 51, 11)', 
         name: 'Warm-Up', 
-        image: 'image/b1.webp' 
+        image: 'image/g3-1.webp' 
     },
     { 
-        primary: '#490d0f', 
-        secondary: '#490d0f', 
+        primary: '#640201', 
+        secondary: '#590100', 
         name: 'Turning Up the Heat', 
-        image: 'image/b2.webp' 
+        image: 'image/g3-2.webp' 
     },
     { 
-        primary: '#512e5a', 
-        secondary: '#512e5a', 
+        primary: '#4D2255', 
+        secondary: '#38153A', 
         name: 'Getting Intimate', 
-        image: 'image/b3.webp' 
+        image: 'image/g3-3.webp' 
     },
     { 
-        primary: '#48365c', 
-        secondary: '#48365c', 
+        primary: '#B21106', 
+        secondary: '#A30A06', 
         name: 'Hot and Bold', 
-        image: 'image/b4.webp' 
+        image: 'image/g3-4.webp' 
     },
 
 ];
