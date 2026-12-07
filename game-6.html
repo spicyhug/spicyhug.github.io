@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slow Seduction - SpicyHug</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/common-style.css" />
+    <link href="image/favi.png" rel="shortcut icon" type="image/png" />
+  </head>
+  <body>
+    <dialog id="ageDialog" aria-labelledby="ageTitle">
+      <h2 id="ageTitle">Age Verification</h2>
+      <p>You must be 21 years or older to access this game.</p>
+      <p>Are you 21 years of age or older?</p>
+      <div class="button-row">
+        <button id="approveAge" class="primary">Yes, I'm 21+</button>
+        <button id="declineAge">No, I'm under 21</button>
+      </div>
+      <p id="ageMessage" role="alert"></p>
+      <a href="index.html">Back to home</a>
+    </dialog>
+
+    <div class="container" id="mainContent" hidden>
+      <header class="game-header">
+        <a href="index.html">Back to home</a>
+        <button id="showInstructions" class="game-button">How to play</button>
+      </header>
+      <div class="cardContent">
+        <h1>Slow Seduction – Touch, Tease & Tempt</h1>
+        <div class="group-info" id="groupInfo">
+          <span class="group-indicator">Group 1 of 2</span>
+          <span class="group-color">🔥 Red Group</span>
+          <span class="group-progress">0/10 cards opened</span>
+        </div>
+        <div class="cards-container" id="cardsContainer"></div>
+        <div class="navigation" id="navigation">
+          <button
+            class="nav-btn group-nav"
+            onclick="goToPreviousGroup()"
+            title="Previous Group"
+          >
+            <img src="image/grp-prev.svg" />
+          </button>
+          <button class="nav-btn" onclick="previousCard()" id="prevBtn">
+            <img src="image/prev.svg" />
+          </button>
+          <span class="card-indicator" id="cardIndicator"
+            >Card: 1 | 0/10 opened</span
+          >
+          <button class="nav-btn" onclick="resetAllCards()" title="Reset All">
+            <img src="image/reset.svg" />
+          </button>
+          <button class="nav-btn" onclick="nextCard()" id="nextBtn">
+            <img src="image/next.svg" />
+          </button>
+          <button
+            class="nav-btn group-nav"
+            onclick="goToNextGroup()"
+            title="Next Group"
+          >
+            <img src="image/grp-next.svg" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/game-entry.js"></script>
+    <script src="js/game6CardData.js"></script>
+    <script src="js/game6Color.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
